@@ -119,20 +119,24 @@ description: Live, editable HTML samples in an isolated iframe — the element d
   }
   /* No left rule on the list: the container's border already fences it off, and two
      lines around six links is one too many. The indent is the caret's width plus its
-     gap, so the links start where the title they belong to starts, not where its
-     marker does. */
+     gap, so the links start where the title they belong to starts and the markers hang
+     left into that same column. */
   .toc { padding: 0 1rem 1rem; }
-  .toc ul { list-style: none; margin: 0 0 0 1.5rem; padding: 0; }
+  /* Markers kept rather than stripped: Safari drops the list semantics of a
+     `list-style: none` list, so the map stops being announced as a list at all. A dash
+     rather than a disc, to read as the article's own punctuation does — Safari before
+     17.2 takes no string here and falls back to the disc, which is the same list. */
+  .toc ul { list-style-type: "– "; margin: 0 0 0 1.5rem; padding: 0; }
   /* No color and no `text-decoration` here on purpose: the theme's `.prose a` already
      underlines, and drops the underline on hover. A toc link that reads differently from
      every other link in the article is the thing both Nielsen Norman and Canada.ca warn
      about — these are links, so they look like the page's links. Only the box matters. */
   .toc a { display: block; padding: 0.2rem 0; }
-  /* The filter emits this for H3s. None here yet — the FAQ's questions are H3s, but the
-     filter keys on the heading's `id` and theirs is on the `<summary>` around it, so they
-     stay out. Without the rule the first one that did land would be indistinguishable
-     from an H2. */
-  .toc .toc-h3 a { padding-left: 1rem; }
+  /* The filter emits `toc-h3` for H3s. None here yet — the FAQ's questions are H3s, but
+     the filter keys on the heading's `id` and theirs is on the `<summary>` around it, so
+     they stay out. Without the rule the first one that did land would be indistinguishable
+     from an H2. The row indents rather than the link, so the dash moves with it. */
+  .toc .toc-h3 { margin-left: 1rem; }
 
   /* `<accordion-elemental class="grouped caret">`, ported: rows sharing one border, one
      radius on the outer corners only, the caret trailing because a run of full-width
