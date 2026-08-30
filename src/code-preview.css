@@ -452,6 +452,19 @@ code-preview .code-preview-viewport {
   max-height: 70vh;
   margin: 0;
   overflow: hidden auto;
+  /* Scrolls, but never with a scrollbar taking width. A scrollbar arriving is a width
+     change, and a width change is what the element refits on — so a sample whose height
+     follows its width (an aspect-ratio, a video above all) shortens by the scrollbar's
+     width, drops back under the cap, loses the scrollbar, widens, and grows past the cap
+     again: a preview that shakes for as long as it is on screen. Reserving the gutter
+     instead would hold the width still at the price of an empty strip down every preview
+     on the platforms that have it, and most previews never reach the cap at all.
+
+     The honest cost: a sample past the cap says so with nothing but the cut of its own
+     content. Wheel, trackpad, keyboard and find-in-page all still reach the rest. Where
+     this is not supported the scrollbar comes back and so does the shake, which is where
+     this started rather than anywhere worse. */
+  scrollbar-width: none;
   border: 1px solid var(--code-preview-border, var(--border, #d8d8d8));
   /* No bottom border: the code block below brings its own, and two adjacent 1px
      borders read as one thick misaligned line rather than a divider. */
