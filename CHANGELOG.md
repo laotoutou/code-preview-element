@@ -16,6 +16,8 @@ shows up in a function signature.
 
 ## [Unreleased]
 
+## [3.0.4] - 2026-08-31
+
 ### Fixed
 
 - **A preview no longer shakes when the sample is about as tall as the height cap.** The
